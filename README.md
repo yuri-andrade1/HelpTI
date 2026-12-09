@@ -2,6 +2,15 @@
 
 Aplicativo desktop em Python pensado para **usuários comuns e empresas** no Windows resolverem problemas do dia a dia, verem todas as informações da máquina e instalarem programas essenciais com segurança, sem precisar usar terminal nem entender termos técnicos.
 
+## Download direto (Windows 10 e 11)
+
+Não precisa instalar Python — baixe o executável pronto e dê dois cliques:
+
+- **[Baixar HelpTI.exe (última versão)](https://github.com/yuri-andrade1/HelpTI/releases/latest/download/HelpTI.exe)**
+- Ou acesse a página completa de lançamentos em **[Releases](https://github.com/yuri-andrade1/HelpTI/releases/latest)**.
+
+> **Aviso do Windows SmartScreen:** por ser um projeto open-source sem certificado digital comercial, o Windows pode mostrar *"O Windows protegeu o computador"* na primeira vez. Clique em **Mais informações → Executar assim mesmo**.
+
 ## Compatibilidade com versões do Windows
 
 | Versão do Windows | Raio-X, Limpeza e Rede | Reparar Windows | Instalar Programas | Atualizar Tudo (1 clique) |
