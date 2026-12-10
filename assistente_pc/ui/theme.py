@@ -7,26 +7,26 @@ import os
 import tkinter as tk
 from tkinter import font as tkfont
 
-# Superfícies em camadas (Preto Carbono neutro — sem cinza-azulado genérico)
-BG_RAIL = "#0B0B0D"          # Barra lateral e barra de título
-BG_CANVAS = "#111114"        # Fundo principal (obsidiana)
-BG_SURFACE = "#1A1A1F"       # Cartões (Layer 1)
-BG_SURFACE_ALT = "#212128"   # Superfícies internas / hover (Layer 2)
-BG_CONTROL = "#141418"       # Inputs, botões secundários e log
-BORDER_SUBTLE = "#27272F"    # Borda fina estilo WinUI 3
-BORDER_STRONG = "#343440"    # Borda de hover / foco
+# Superfícies em camadas (Preto Carbono refinado com separação tonal precisa)
+BG_RAIL = "#090A0D"          # Barra lateral e barra de título
+BG_CANVAS = "#0F1116"        # Fundo principal
+BG_SURFACE = "#161922"       # Cartões e painéis (Layer 1)
+BG_SURFACE_ALT = "#1D2230"   # Hover sutil em elementos clicáveis (Layer 2)
+BG_CONTROL = "#12151D"       # Inputs, botões secundários e área de log
+BORDER_SUBTLE = "#232836"    # Borda fina hairline
+BORDER_STRONG = "#31384B"    # Borda de hover / foco
 
-# Azul oficial Windows 11 Fluent Dark Mode (Azure + Sky Accent)
+# Azul Windows Fluent (usado com parcimônia: ação primária, seleção ativa e estado)
 ACCENT = "#0078D4"           # Botão primário Microsoft Fluent Blue
 ACCENT_HOVER = "#1A86DC"     # Hover do botão primário
-ACCENT_LIGHT = "#4CC2FF"     # WinUI 3 SystemAccentColorLight2 (destaque luminoso no escuro)
-ACCENT_TINT = "#0D2235"      # Fundo azul translúcido sutil para ícones / item ativo
-ACCENT_BORDER = "#1C4C78"    # Borda azul sutil
+ACCENT_LIGHT = "#4CC2FF"     # Destaque luminoso no modo escuro (WinUI 3)
+ACCENT_TINT = "#0E2338"      # Fundo azul sutil para ícone/seleção
+ACCENT_BORDER = "#1F4F7A"    # Borda azul contida
 
-# Hierarquia tipográfica (off-white confortável, sem ofuscar)
-TEXT_PRIMARY = "#F3F3F5"
-TEXT_SECONDARY = "#A1A1AA"
-TEXT_MUTED = "#71717A"
+# Hierarquia tipográfica (off-white confortável, contraste >= 4.5:1)
+TEXT_PRIMARY = "#F1F5F9"
+TEXT_SECONDARY = "#94A3B8"
+TEXT_MUTED = "#64748B"
 
 # Estados semânticos suaves para dark mode
 SUCCESS_BG = "#0F291E"

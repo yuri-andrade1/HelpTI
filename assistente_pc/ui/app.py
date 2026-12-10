@@ -548,33 +548,24 @@ class AssistentePCApp(ctk.CTk):
             "Acompanhe a saúde do seu Windows e resolva tarefas comuns em um clique.",
         )
 
-        # HERO CARD com linha superior azul Fluent e pods dedicados de telemetria
+        # HERO CARD arquitetural (sem barra decorativa no topo e sem cartões aninhados)
         hero = ctk.CTkFrame(
             inner,
-            corner_radius=16,
+            corner_radius=14,
             fg_color=T.BG_SURFACE,
             border_width=1,
-            border_color=T.ACCENT_BORDER,
+            border_color=T.BORDER_SUBTLE,
         )
-        hero.grid(row=1, column=0, sticky="ew", pady=(0, 20))
+        hero.grid(row=1, column=0, sticky="ew", pady=(0, 26))
         hero.grid_columnconfigure(1, weight=1)
 
-        # Filete luminoso azul no topo do Hero (identidade visual Preto & Azul)
-        top_accent = ctk.CTkFrame(
-            hero,
-            height=3,
-            corner_radius=2,
-            fg_color=T.ACCENT_LIGHT,
-        )
-        top_accent.grid(row=0, column=0, columnspan=4, sticky="ew", padx=18, pady=(0, 4))
-
-        # Esquerda do Hero: Medidor Principal de Saúde (anel com gradiente azul)
-        self._score_gauge = RadialGauge(hero, size=132, thickness=10)
-        self._score_gauge.grid(row=1, column=0, rowspan=3, padx=(24, 22), pady=(16, 12))
+        # Esquerda do Hero: Medidor Principal de Saúde
+        self._score_gauge = RadialGauge(hero, size=124, thickness=9)
+        self._score_gauge.grid(row=0, column=0, rowspan=3, padx=(24, 22), pady=(22, 12))
 
         # Centro do Hero: Badge de Estado + SO + Título + Descrição
         top_meta = ctk.CTkFrame(hero, fg_color="transparent")
-        top_meta.grid(row=1, column=1, sticky="ew", pady=(18, 4), padx=(0, 14))
+        top_meta.grid(row=0, column=1, sticky="ew", pady=(22, 4), padx=(0, 14))
 
         self._health_badge = ctk.CTkLabel(
             top_meta,
@@ -597,11 +588,11 @@ class AssistentePCApp(ctk.CTk):
         self._hero_title = ctk.CTkLabel(
             hero,
             text="Seu computador está em dia",
-            font=ctk.CTkFont(family=T.Typography.display, size=21, weight="bold"),
+            font=ctk.CTkFont(family=T.Typography.display, size=20, weight="bold"),
             text_color=T.TEXT_PRIMARY,
             anchor="w",
         )
-        self._hero_title.grid(row=2, column=1, sticky="w", padx=(0, 14))
+        self._hero_title.grid(row=1, column=1, sticky="w", padx=(0, 14))
 
         self._warning_label = ctk.CTkLabel(
             hero,
@@ -610,18 +601,18 @@ class AssistentePCApp(ctk.CTk):
             text_color=T.TEXT_SECONDARY,
             anchor="w",
             justify="left",
-            wraplength=310,
+            wraplength=320,
         )
-        self._warning_label.grid(row=3, column=1, sticky="nw", padx=(0, 14), pady=(2, 10))
+        self._warning_label.grid(row=2, column=1, sticky="nw", padx=(0, 14), pady=(2, 10))
 
         hero_actions = ctk.CTkFrame(hero, fg_color="transparent")
-        hero_actions.grid(row=4, column=0, columnspan=2, sticky="w", padx=24, pady=(2, 20))
+        hero_actions.grid(row=3, column=0, columnspan=2, sticky="w", padx=24, pady=(4, 22))
 
         boost_btn = ctk.CTkButton(
             hero_actions,
             text=f"{T.Typography.glyph('spark')}  Limpar e otimizar",
             height=38,
-            width=192,
+            width=186,
             corner_radius=8,
             fg_color=T.ACCENT,
             hover_color=T.ACCENT_HOVER,
@@ -636,7 +627,7 @@ class AssistentePCApp(ctk.CTk):
             hero_actions,
             text=f"{T.Typography.glyph('refresh')}  Reavaliar",
             height=38,
-            width=108,
+            width=106,
             corner_radius=8,
             fg_color=T.BG_CONTROL,
             hover_color=T.BG_SURFACE_ALT,
@@ -650,9 +641,9 @@ class AssistentePCApp(ctk.CTk):
 
         share_btn = ctk.CTkButton(
             hero_actions,
-            text=f"{T.Typography.glyph('share')}  Resumo p/ Suporte",
+            text=f"{T.Typography.glyph('share')}  Copiar resumo",
             height=38,
-            width=155,
+            width=138,
             corner_radius=8,
             fg_color=T.BG_CONTROL,
             hover_color=T.BG_SURFACE_ALT,
@@ -664,107 +655,120 @@ class AssistentePCApp(ctk.CTk):
         )
         share_btn.pack(side="left", padx=(8, 0))
 
-        # Direita do Hero: Dois pods embutidos (obsidiana) para Disco & RAM
+        # Divisor vertical hairline entre Hero e Telemetria (sem cartões aninhados)
+        hero_sep = ctk.CTkFrame(hero, width=1, fg_color=T.BORDER_SUBTLE)
+        hero_sep.grid(row=0, column=2, rowspan=4, sticky="ns", pady=22, padx=8)
+
         gauges_box = ctk.CTkFrame(hero, fg_color="transparent")
-        gauges_box.grid(row=1, column=3, rowspan=4, padx=(6, 20), pady=(14, 18))
+        gauges_box.grid(row=0, column=3, rowspan=4, padx=(14, 24), pady=18)
 
-        disk_pod = ctk.CTkFrame(
-            gauges_box,
-            corner_radius=12,
-            fg_color=T.BG_CONTROL,
-            border_width=1,
-            border_color=T.BORDER_SUBTLE,
-        )
-        disk_pod.grid(row=0, column=0, padx=(0, 10))
-        self._disk_gauge = RadialGauge(disk_pod, size=94, thickness=8, title="Disco (C:)", subtitle="...")
-        self._disk_gauge.grid(row=0, column=0, padx=14, pady=12)
+        self._disk_gauge = RadialGauge(gauges_box, size=96, thickness=8, title="Disco (C:)", subtitle="...")
+        self._disk_gauge.grid(row=0, column=0, padx=(0, 22))
 
-        ram_pod = ctk.CTkFrame(
-            gauges_box,
-            corner_radius=12,
-            fg_color=T.BG_CONTROL,
-            border_width=1,
-            border_color=T.BORDER_SUBTLE,
-        )
-        ram_pod.grid(row=0, column=1)
-        self._ram_gauge = RadialGauge(ram_pod, size=94, thickness=8, title="Memória RAM", subtitle="...")
-        self._ram_gauge.grid(row=0, column=0, padx=14, pady=12)
+        self._ram_gauge = RadialGauge(gauges_box, size=96, thickness=8, title="Memória RAM", subtitle="...")
+        self._ram_gauge.grid(row=0, column=1)
 
-        # Seção: Resolver um problema agora (Grid 3x2 limpo e simétrico)
+        # Seção única e direta (sem duplicação de ações nem tags ALL-CAPS)
         ctk.CTkLabel(
             inner,
-            text="Resolver um problema agora",
+            text="Ações rápidas",
             font=ctk.CTkFont(family=T.Typography.display, size=16, weight="bold"),
             text_color=T.TEXT_PRIMARY,
             anchor="w",
-        ).grid(row=2, column=0, sticky="w", pady=(2, 10))
+        ).grid(row=2, column=0, sticky="w", pady=(0, 10))
 
-        symptoms_grid = ctk.CTkFrame(inner, fg_color="transparent")
-        symptoms_grid.grid(row=3, column=0, sticky="ew", pady=(0, 18))
-        symptoms_grid.grid_columnconfigure((0, 1, 2), weight=1, uniform="symp3")
+        quick_grid = ctk.CTkFrame(inner, fg_color="transparent")
+        quick_grid.grid(row=3, column=0, sticky="ew")
+        quick_grid.grid_columnconfigure((0, 1), weight=1, uniform="quick2")
 
-        quick_cards: list[tuple[str, str, str, Callable[[], None]]] = [
-            (sym.icon, sym.title, sym.subtitle, (lambda item=sym: self._handle_symptom(item)))
-            for sym in SYMPTOM_CATALOG
-        ]
-        quick_cards.append(
+        quick_items: list[tuple[str, str, str, Callable[[], None]]] = [
+            (
+                "apps",
+                "Instalar ou atualizar programas",
+                "33 aplicativos oficiais, pacotes prontos para casa ou empresa e atualização em 1 clique.",
+                lambda: self._select_page("programas"),
+            ),
+            (
+                "network",
+                "Consertar internet",
+                "Limpa cache DNS e renova a conexão com o roteador quando sites não carregam.",
+                self._handle_repair_network,
+            ),
+            (
+                "pc",
+                "Ver ficha completa do Meu PC",
+                "Processador, placa de vídeo, discos, bateria, teste de ping e inicialização.",
+                lambda: self._select_page("meupc"),
+            ),
+            (
+                "printer",
+                "Destravar fila de impressão",
+                "Remove documentos presos na fila e reinicia o serviço de impressão do Windows.",
+                self._handle_repair_spooler,
+            ),
             (
                 "shield",
-                "Checar apps suspeitos",
-                "Detecta processos ocultos e mineradores.",
+                "Verificar atividades suspeitas",
+                "Analisa processos ocultos, mineradores, tarefas agendadas e o Windows Defender.",
                 lambda: self._select_page("seguranca"),
-            )
-        )
+            ),
+            (
+                "repair",
+                "Reparar arquivos do Windows",
+                "Cria ponto de restauração de segurança e corrige arquivos corrompidos (DISM + SFC).",
+                self._handle_repair_windows,
+            ),
+        ]
 
-        for idx, (icon_name, title_txt, sub_txt, handler) in enumerate(quick_cards):
-            r, c = divmod(idx, 3)
+        for idx, (icon_name, title_txt, sub_txt, handler) in enumerate(quick_items):
+            r, c = divmod(idx, 2)
             card = ctk.CTkFrame(
-                symptoms_grid,
+                quick_grid,
                 corner_radius=12,
                 fg_color=T.BG_SURFACE,
                 border_width=1,
                 border_color=T.BORDER_SUBTLE,
                 cursor="hand2",
             )
-            pad_l = 0 if c == 0 else 5
-            pad_r = 0 if c == 2 else 5
-            card.grid(row=r, column=c, sticky="nsew", padx=(pad_l, pad_r), pady=5)
+            pad_l = 0 if c == 0 else 7
+            pad_r = 0 if c == 1 else 7
+            card.grid(row=r, column=c, sticky="nsew", padx=(pad_l, pad_r), pady=6)
             card.grid_columnconfigure(1, weight=1)
 
             ic = ctk.CTkLabel(
                 card,
                 text=T.Typography.glyph(icon_name),
-                width=38,
-                height=38,
-                corner_radius=9,
+                width=40,
+                height=40,
+                corner_radius=10,
                 fg_color=T.ACCENT_TINT,
                 text_color=T.ACCENT_LIGHT,
-                font=self._icon_font(16),
+                font=self._icon_font(17),
                 cursor="hand2",
             )
-            ic.grid(row=0, column=0, rowspan=2, padx=(14, 12), pady=14)
+            ic.grid(row=0, column=0, rowspan=2, padx=(16, 14), pady=16)
 
             t_lbl = ctk.CTkLabel(
                 card,
                 text=title_txt,
-                font=ctk.CTkFont(family=T.Typography.display, size=13, weight="bold"),
+                font=ctk.CTkFont(family=T.Typography.display, size=14, weight="bold"),
                 text_color=T.TEXT_PRIMARY,
                 anchor="w",
                 cursor="hand2",
             )
-            t_lbl.grid(row=0, column=1, sticky="sw", pady=(13, 1), padx=(0, 8))
+            t_lbl.grid(row=0, column=1, sticky="sw", pady=(15, 2), padx=(0, 8))
 
             s_lbl = ctk.CTkLabel(
                 card,
                 text=sub_txt,
-                font=ctk.CTkFont(family=T.Typography.body, size=11),
+                font=ctk.CTkFont(family=T.Typography.body, size=12),
                 text_color=T.TEXT_SECONDARY,
                 anchor="nw",
                 justify="left",
-                wraplength=200,
+                wraplength=330,
                 cursor="hand2",
             )
-            s_lbl.grid(row=1, column=1, sticky="nw", pady=(0, 12), padx=(0, 8))
+            s_lbl.grid(row=1, column=1, sticky="nw", pady=(0, 15), padx=(0, 8))
 
             chev = ctk.CTkLabel(
                 card,
@@ -773,7 +777,7 @@ class AssistentePCApp(ctk.CTk):
                 text_color=T.TEXT_MUTED,
                 cursor="hand2",
             )
-            chev.grid(row=0, column=2, rowspan=2, padx=(0, 12))
+            chev.grid(row=0, column=2, rowspan=2, padx=(0, 16))
 
             bind_card_hover(card)
             for w in (card, ic, t_lbl, s_lbl, chev):
@@ -782,65 +786,6 @@ class AssistentePCApp(ctk.CTk):
                     sub = getattr(w, internal, None)
                     if sub is not None:
                         sub.bind("<Button-1>", lambda _e, fn=handler: fn(), add="+")
-
-        # Seção Bento Grid 2x2 (identidade limpa, sem filas repetitivas)
-        ctk.CTkLabel(
-            inner,
-            text="Ferramentas essenciais",
-            font=ctk.CTkFont(family=T.Typography.display, size=15, weight="bold"),
-            text_color=T.TEXT_PRIMARY,
-            anchor="w",
-        ).grid(row=4, column=0, sticky="w", pady=(2, 8))
-
-        bento = ctk.CTkFrame(inner, fg_color="transparent")
-        bento.grid(row=5, column=0, sticky="ew")
-        bento.grid_columnconfigure((0, 1), weight=1, uniform="bento")
-
-        self._add_bento_tile(
-            bento,
-            row=0,
-            col=0,
-            icon="apps",
-            tag="OFICIAL",
-            title="Instalar Programas",
-            description="Chrome, leitor de PDF, VLC, WhatsApp e mais — direto da fonte oficial, sem propagandas.",
-            button_text="Abrir catálogo",
-            command=lambda: self._select_page("programas"),
-            accent=True,
-        )
-        self._add_bento_tile(
-            bento,
-            row=0,
-            col=1,
-            icon="update",
-            tag="1 CLIQUE",
-            title="Atualizar Programas",
-            description="Verifica e atualiza todos os seus aplicativos instalados de uma só vez.",
-            button_text="Atualizar agora",
-            command=self._handle_upgrade_all,
-        )
-        self._add_bento_tile(
-            bento,
-            row=1,
-            col=0,
-            icon="network",
-            tag="REDE",
-            title="Consertar Internet",
-            description="Limpa cache de endereços (DNS) e renova a conexão com o roteador automaticamente.",
-            button_text="Renovar conexão",
-            command=self._handle_repair_network,
-        )
-        self._add_bento_tile(
-            bento,
-            row=1,
-            col=1,
-            icon="pc",
-            tag="HARDWARE",
-            title="Ver Tudo do Meu PC",
-            description="Processador, placa de vídeo, discos, memória, bateria e programas que ligam com o Windows.",
-            button_text="Abrir ficha do PC",
-            command=lambda: self._select_page("meupc"),
-        )
 
     def _add_bento_tile(
         self,
@@ -1163,8 +1108,8 @@ class AssistentePCApp(ctk.CTk):
 
             ctk.CTkLabel(
                 card,
-                text=label.upper(),
-                font=ctk.CTkFont(family=T.Typography.body, size=10, weight="bold"),
+                text=label,
+                font=ctk.CTkFont(family=T.Typography.body, size=11, weight="bold"),
                 text_color=T.ACCENT_LIGHT,
                 anchor="w",
             ).grid(row=0, column=0, sticky="w", padx=16, pady=(12, 2))
@@ -1186,8 +1131,6 @@ class AssistentePCApp(ctk.CTk):
                 text_color=T.TEXT_SECONDARY,
                 anchor="w",
             ).grid(row=2, column=0, sticky="w", padx=16, pady=(2, 12))
-
-            bind_card_hover(card)
 
         # Renderiza discos
         for child in self._drives_container.winfo_children():
@@ -1255,7 +1198,7 @@ class AssistentePCApp(ctk.CTk):
             row_card.grid(row=idx, column=0, sticky="ew", pady=4)
             row_card.grid_columnconfigure(0, weight=1)
 
-            status_txt = "ATIVO" if app_item.enabled else "DESATIVADO"
+            status_txt = "Ativo" if app_item.enabled else "Desativado"
             status_bg = T.SUCCESS_BG if app_item.enabled else T.BG_CONTROL
             status_fg = T.SUCCESS_FG if app_item.enabled else T.TEXT_MUTED
 
@@ -1512,8 +1455,8 @@ class AssistentePCApp(ctk.CTk):
 
             ctk.CTkLabel(
                 head,
-                text=f"RISCO {finding.severity.upper()}",
-                font=ctk.CTkFont(family=T.Typography.body, size=10, weight="bold"),
+                text=f"Risco {finding.severity.lower()}",
+                font=ctk.CTkFont(family=T.Typography.body, size=11, weight="bold"),
                 fg_color=sev_bg,
                 text_color=sev_fg,
                 corner_radius=5,
@@ -1789,19 +1732,19 @@ class AssistentePCApp(ctk.CTk):
         toolbar.grid(row=2, column=0, sticky="ew", pady=(0, 10))
         toolbar.grid_columnconfigure(0, weight=1)
 
-        search_entry = ctk.CTkEntry(
+        self._search_entry = ctk.CTkEntry(
             toolbar,
-            textvariable=self._search_var,
             placeholder_text="Buscar programa (ex.: Teams, AnyDesk, PDF, Chrome, Canva, Drive)...",
             height=38,
             corner_radius=8,
             fg_color=T.BG_CONTROL,
             border_color=T.BORDER_SUBTLE,
             text_color=T.TEXT_PRIMARY,
+            placeholder_text_color=T.TEXT_MUTED,
             font=ctk.CTkFont(family=T.Typography.body, size=13),
         )
-        search_entry.grid(row=0, column=0, sticky="ew", padx=(14, 8), pady=12)
-        self._search_var.trace_add("write", lambda *_: self._schedule_software_filter())
+        self._search_entry.grid(row=0, column=0, sticky="ew", padx=(14, 8), pady=12)
+        self._search_entry.bind("<KeyRelease>", lambda _e: self._schedule_software_filter())
 
         categories = ["Todas as categorias", "Recomendados para Empresas"] + list(
             get_catalog_by_category(SOFTWARE_CATALOG).keys()
@@ -1960,16 +1903,16 @@ class AssistentePCApp(ctk.CTk):
                 )
                 chk.grid(row=0, column=0, sticky="w")
 
-                badge_text = "EMPRESA" if item.business else ("ESSENCIAL" if item.recommended else "")
+                badge_text = "Empresa" if item.business else ("Essencial" if item.recommended else "")
                 if badge_text:
                     ctk.CTkLabel(
                         top_row,
                         text=badge_text,
-                        font=ctk.CTkFont(family=T.Typography.body, size=9, weight="bold"),
+                        font=ctk.CTkFont(family=T.Typography.body, size=10, weight="bold"),
                         text_color=T.ACCENT_LIGHT if item.business else T.SUCCESS_FG,
                         fg_color=T.ACCENT_TINT if item.business else T.SUCCESS_BG,
-                        corner_radius=4,
-                        padx=6,
+                        corner_radius=5,
+                        padx=7,
                         pady=2,
                     ).grid(row=0, column=1, sticky="e")
 
@@ -1992,7 +1935,7 @@ class AssistentePCApp(ctk.CTk):
         if not self._software_sections:
             return
 
-        query = self._search_var.get().strip().lower()
+        query = self._search_entry.get().strip().lower() if hasattr(self, "_search_entry") else self._search_var.get().strip().lower()
         selected_cat = self._category_filter.get()
 
         section_row = 0

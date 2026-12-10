@@ -277,10 +277,10 @@ class RadialGauge(ctk.CTkFrame):
         caption: str = "",
         subtitle: str | None = None,
         arc_color: str = T.ACCENT_LIGHT,
-        steps: int = 16,
-        interval_ms: int = 20,
+        steps: int = 11,
+        interval_ms: int = 18,
     ) -> None:
-        """Anima o anel circular suavemente com curva cubic ease-out."""
+        """Anima o anel circular de forma ágil (~200 ms) com curva exponential ease-out."""
         self._cancel_anim()
         start_pct = self._current_percent
         end_pct = max(0.0, min(100.0, target_percent))
